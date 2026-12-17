@@ -1,7 +1,7 @@
 
 workflows:
   camera-build:
-    name: Build CameraAccess
+    name: Build CameraAccess IPA
     max_build_duration: 30
     environment:
       xcode: latest
@@ -14,5 +14,15 @@ workflows:
             -scheme CameraAccess \
             -configuration Debug \
             -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -R samples/CameraAccess/build/Build/Products/Debug-iphoneos/CameraAccess.app Payload/
+          zip -qr CameraAccess.ipa Payload
+
+    artifacts:
+      - CameraAccess.ipa
