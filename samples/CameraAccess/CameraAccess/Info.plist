@@ -43,7 +43,7 @@
         <key>ClientToken</key>
         <string>$(CLIENT_TOKEN)</string>
         <key>TeamID</key>
-        <string>$(DEVELOPMENT_TEAM)</string>
+        <string>TU4LJS452J</string>
         <key>Logging</key>
         <dict>
             <key>Level</key>
